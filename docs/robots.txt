@@ -1,0 +1,4 @@
+# author: Anastasiya Olshanskaya (c) 2026
+User-agent: *
+Allow: /
+Sitemap: https://shulz-86.github.io/sized-file-generator/sitemap.xml

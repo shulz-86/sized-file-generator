@@ -1,0 +1,247 @@
+<!doctype html>
+<!-- author: Anastasiya Olshanskaya (c) 2026 -->
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sized file generator</title>
+  <meta name="description" content="Generate and validate fixed-size test files locally. Supported formats: APK, AVI, BIN, BMP, CER, DLL, DOC, DOCX, EXE, GIF, ICO, JPEG, JPG, JSON, MP3, MPEG, MSI, OSX, PDF, PDF/A-1, PDF/A-2, PDF/A-3, PDF/E-1, PDF/X-1a, PDF/X-3, PDF/X-4, PKG, PNG, RAR, RTF, SIG, SVG, TGZ, TIFF, TXT, WAV, WEBP, XLS, XLSX, XML, ZIP. XML and JSON can be generated and validated by schema in the browser up to 100 MB.">
+  <meta name="keywords" content="fixed size file generator, test file generator, file format validator, APK, AVI, BIN, BMP, CER, DLL, DOC, DOCX, EXE, GIF, ICO, JPEG, JPG, JSON, MP3, MPEG, MSI, OSX, PDF, PDF/A-1, PDF/A-2, PDF/A-3, PDF/E-1, PDF/X-1a, PDF/X-3, PDF/X-4, PKG, PNG, RAR, RTF, SIG, SVG, TGZ, TIFF, TXT, WAV, WEBP, XLS, XLSX, XML, ZIP, XML XSD generator, JSON Schema generator, QA testing, upload testing">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Anastasiya Olshanskaya">
+  <link rel="canonical" href="https://shulz-86.github.io/sized-file-generator/">
+  <link rel="alternate" hreflang="en" href="https://shulz-86.github.io/sized-file-generator/?lang=en">
+  <link rel="alternate" hreflang="ru" href="https://shulz-86.github.io/sized-file-generator/?lang=ru">
+  <link rel="alternate" hreflang="x-default" href="https://shulz-86.github.io/sized-file-generator/">
+  <meta property="og:site_name" content="Sized File Generator">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sized File Generator">
+  <meta property="og:description" content="Generate and validate fixed-size test files locally. Supported formats: APK, AVI, BIN, BMP, CER, DLL, DOC, DOCX, EXE, GIF, ICO, JPEG, JPG, JSON, MP3, MPEG, MSI, OSX, PDF, PDF/A-1, PDF/A-2, PDF/A-3, PDF/E-1, PDF/X-1a, PDF/X-3, PDF/X-4, PKG, PNG, RAR, RTF, SIG, SVG, TGZ, TIFF, TXT, WAV, WEBP, XLS, XLSX, XML, ZIP.">
+  <meta property="og:url" content="https://shulz-86.github.io/sized-file-generator/">
+  <meta property="og:image" content="https://shulz-86.github.io/sized-file-generator/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sized File Generator browser interface preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sized File Generator">
+  <meta name="twitter:description" content="Generate and validate fixed-size test files: AVI, BMP, CER, DOC, DOCX, GIF, ICO, JPEG, JPG, JSON, MP3, MPEG, PDF, PDF/A-1, PDF/A-2, PDF/A-3, PDF/E-1, PDF/X-1a, PDF/X-3, PDF/X-4, PNG, RTF, SIG, SVG, TIFF, TXT, WAV, WEBP, XLS, XLSX, XML, ZIP.">
+  <meta name="twitter:image" content="https://shulz-86.github.io/sized-file-generator/assets/img/og-image.png">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Sized File Generator",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, Linux, macOS",
+    "url": "https://shulz-86.github.io/sized-file-generator/",
+    "downloadUrl": "https://shulz-86.github.io/sized-file-generator/",
+    "description": "Generate and validate fixed-size test files locally. Supported formats: APK, AVI, BIN, BMP, CER, DLL, DOC, DOCX, EXE, GIF, ICO, JPEG, JPG, JSON, MP3, MPEG, MSI, OSX, PDF, PDF/A-1, PDF/A-2, PDF/A-3, PDF/E-1, PDF/X-1a, PDF/X-3, PDF/X-4, PKG, PNG, RAR, RTF, SIG, SVG, TGZ, TIFF, TXT, WAV, WEBP, XLS, XLSX, XML, ZIP.",
+    "softwareVersion": "1.0",
+    "author": {"@type": "Person", "name": "Anastasiya Olshanskaya", "url": "https://github.com/shulz-86"}
+  }
+  </script>
+  <script src="assets/js/shared/preload-theme.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="container px-3">
+  <div class="card app-card">
+    <div class="card-body p-4 p-md-5">
+      <div class="header-row">
+        <div>
+          <h1 id="appHeading" class="h3 mb-2">Sized file generator</h1>
+          <div id="appSubtitle" class="small-muted">Generate fixed-size test files locally.</div>
+          <div class="page-link-row">
+            <a id="routeToggleLink" class="btn btn-outline-secondary btn-sm" href="#validator">Open format validator</a>
+          </div>
+        </div>
+        <div class="settings-panel">
+          <div class="smart-toggle" role="group" aria-label="Language and theme switcher">
+            <button id="themeToggle" type="button" class="theme-toggle" aria-label="Toggle theme"></button>
+            <span class="toggle-divider" aria-hidden="true"></span>
+            <button id="langEnToggle" type="button" class="lang-toggle active" data-language="en" aria-label="Switch to English">EN</button>
+            <button id="langRuToggle" type="button" class="lang-toggle" data-language="ru" aria-label="Switch to Russian">RU</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="generatorPanel" data-route-panel="generator">
+        <form id="generatorForm" class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="fileType" class="form-label" data-i18n="form.fileType">File type</label>
+            <select id="fileType" class="form-select" required>
+              <option value="apk">APK</option>
+              <option value="avi">AVI</option>
+              <option value="bin">BIN</option>
+              <option value="bmp">BMP</option>
+              <option value="cer">CER</option>
+              <option value="dll">DLL</option>
+              <option value="doc">DOC</option>
+              <option value="docx">DOCX</option>
+              <option value="exe">EXE</option>
+              <option value="gif">GIF</option>
+              <option value="ico">ICO</option>
+              <option value="jpeg">JPEG</option>
+              <option value="jpg">JPG</option>
+              <option value="json">JSON</option>
+              <option value="mp3">MP3</option>
+              <option value="mpeg">MPEG</option>
+              <option value="msi">MSI</option>
+              <option value="osx">OSX</option>
+              <option value="pdf" selected>PDF</option>
+              <option value="pdfa1">PDF/A-1</option>
+              <option value="pdfa2">PDF/A-2</option>
+              <option value="pdfa3">PDF/A-3</option>
+              <option value="pdfe">PDF/E-1</option>
+              <option value="pdfx1a">PDF/X-1a</option>
+              <option value="pdfx3">PDF/X-3</option>
+              <option value="pdfx4">PDF/X-4</option>
+              <option value="pkg">PKG</option>
+              <option value="png">PNG</option>
+              <option value="rar">RAR</option>
+              <option value="rtf">RTF</option>
+              <option value="sig">SIG</option>
+              <option value="svg">SVG</option>
+              <option value="tgz">TGZ</option>
+              <option value="tiff">TIFF</option>
+              <option value="txt">TXT</option>
+              <option value="wav">WAV</option>
+              <option value="webp">WEBP</option>
+              <option value="xls">XLS</option>
+              <option value="xlsx">XLSX</option>
+              <option value="xml">XML</option>
+              <option value="zip">ZIP</option>
+            </select>
+          </div>
+          <div class="col-8 col-md-3">
+            <label for="sizeValue" class="form-label" data-i18n="form.size">Size</label>
+            <input id="sizeValue" class="form-control" type="number" min="1" step="1" value="1" required>
+          </div>
+          <div class="col-4 col-md-3">
+            <label for="sizeUnit" class="form-label" data-i18n="form.unit">Unit</label>
+            <select id="sizeUnit" class="form-select">
+              <option value="KB">KB</option>
+              <option value="MB" selected>MB</option>
+              <option value="GB">GB</option>
+            </select>
+          </div>
+
+          <div id="generatorSchemaPanel" class="col-12 d-none">
+            <label for="generatorSchema" class="form-label" data-i18n="schema.generatorLabel">Schema</label>
+            <textarea id="generatorSchema" class="form-control schema-editor mono" rows="9" spellcheck="false"></textarea>
+            <div class="form-text" data-i18n="schema.generatorHelp">Used only for XML/XSD and JSON/JSON Schema generation.</div>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              <button id="loadDefaultXmlSchemaBtn" type="button" class="btn btn-outline-secondary btn-sm" data-i18n="schema.loadXml">Load sample XSD</button>
+              <button id="loadDefaultJsonSchemaBtn" type="button" class="btn btn-outline-secondary btn-sm" data-i18n="schema.loadJson">Load sample JSON Schema</button>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="generatorTemplate" data-i18n="form.template">Template file (optional)</label>
+            <div class="custom-file-control">
+              <label id="generatorTemplateButton" class="btn btn-outline-secondary custom-file-button" for="generatorTemplate" data-i18n="form.templateChoose">Choose template</label>
+              <div id="generatorTemplateName" class="form-control custom-file-name" aria-live="polite" data-i18n="form.templateNoFile">No template selected</div>
+            </div>
+            <input id="generatorTemplate" class="visually-hidden" type="file" accept=".apk,.avi,.bin,.bmp,.cer,.crt,.dll,.doc,.docx,.exe,.gif,.ico,.jpeg,.jpg,.json,.mp3,.mpeg,.mpg,.msi,.osx,.pdf,.pkg,.png,.rar,.rtf,.sig,.svg,.tgz,.tif,.tiff,.txt,.wav,.webp,.xls,.xlsx,.xml,.zip" aria-describedby="generatorTemplateName">
+            <div class="form-text" data-i18n="form.templateHelp">If selected, this file is copied and padded or trimmed to the requested size instead of using the built-in template.</div>
+          </div>
+          <div class="col-12 d-grid d-md-flex gap-2 mt-4">
+            <button id="generateBtn" type="submit" class="btn btn-primary btn-lg px-4" data-i18n="button.generate">Generate and download</button>
+            <button id="cancelBtn" type="button" class="btn btn-outline-secondary btn-lg px-4 d-none" data-i18n="button.cancel">Cancel</button>
+          </div>
+        </form>
+
+        <div id="progressArea" class="progress-area mt-4">
+          <div class="d-flex justify-content-between align-items-center mb-2 small-muted">
+            <span id="progressText" data-i18n="progress.idle">Waiting</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Generation progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="status" class="alert mt-4 d-none" role="alert"></div>
+
+        <div class="details-card mt-4 small-muted">
+          <div class="fw-semibold mb-1" data-i18n="details.title">Details</div>
+          <div id="formatDetails"></div>
+          <div class="mt-2" data-i18n-html="details.browserLimit">If you hit browser limits, generate the file locally with CLI: <a href="https://shulz-86.github.io/sized-file-generator/" target="_blank" rel="noopener noreferrer">https://shulz-86.github.io/sized-file-generator/</a></div>
+        </div>
+      </section>
+
+      <section id="validatorPanel" data-route-panel="validator" hidden>
+        <div class="mb-3">
+          <label class="form-label" for="expectedFormat" data-i18n="expectedLabel">Expected format</label>
+          <select id="expectedFormat" class="form-select"></select>
+        </div>
+
+        <div id="dropZone" class="drop-zone mb-3">
+          <label class="form-label" for="fileInput" data-i18n="fileLabel">File to validate</label>
+          <div class="custom-file-control">
+            <label id="fileInputButton" class="btn btn-outline-secondary custom-file-button" for="fileInput" data-i18n="fileInputChoose">Choose file</label>
+            <div id="fileInputName" class="form-control custom-file-name" aria-live="polite">No file chosen</div>
+          </div>
+          <input id="fileInput" class="visually-hidden" type="file" accept=".apk,.avi,.bin,.bmp,.cer,.crt,.dll,.doc,.docx,.exe,.gif,.ico,.jpeg,.jpg,.json,.mp3,.mpeg,.mpg,.msi,.osx,.pdf,.pkg,.png,.rar,.rtf,.sig,.svg,.tgz,.tif,.tiff,.txt,.wav,.webp,.xls,.xlsx,.xml,.zip" aria-describedby="fileInputName">
+          <div class="small-muted mt-2" data-i18n="dropHint">Choose a file or drag it here.</div>
+        </div>
+
+        <div id="validatorSchemaPanel" class="mb-3 d-none">
+          <label for="validatorSchema" class="form-label" data-i18n="schema.validatorLabel">Schema</label>
+          <textarea id="validatorSchema" class="form-control schema-editor mono" rows="9" spellcheck="false"></textarea>
+          <div class="form-text" data-i18n="schema.validatorHelp">Browser XML/JSON validation is limited to files up to 100 MB.</div>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <button id="validatorLoadDefaultXmlSchemaBtn" type="button" class="btn btn-outline-secondary btn-sm" data-i18n="schema.loadXml">Load sample XSD</button>
+            <button id="validatorLoadDefaultJsonSchemaBtn" type="button" class="btn btn-outline-secondary btn-sm" data-i18n="schema.loadJson">Load sample JSON Schema</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary w-100" id="validateBtn" data-i18n="validateBtn">Validate</button>
+
+        <div class="details-card mt-4">
+          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+            <h2 class="h5 mb-0" data-i18n="resultTitle">Result</h2>
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="copyResultBtn" disabled data-i18n="copyResult">Copy result</button>
+          </div>
+          <div id="result" class="result-box small-muted" data-i18n="resultEmpty">No checks have been run yet.</div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+</div>
+
+
+<script src="assets/js/shared/namespace.js" defer></script>
+<script src="assets/js/shared/dom-utils.js" defer></script>
+<script src="assets/js/shared/preferences.js" defer></script>
+<script src="assets/js/shared/schema-utils.js" defer></script>
+<script src="assets/js/generator/domain/file-generation-engine.js" defer></script>
+<script src="assets/js/generator/application/generate-file-use-case.js" defer></script>
+<script src="assets/js/generator/adapters/browser-file-save-adapter.js" defer></script>
+<script src="assets/js/generator/ui/generator-i18n.js" defer></script>
+<script src="assets/js/generator/ui/generator-view.js" defer></script>
+<script src="assets/js/generator/ui/generator-query-params.js" defer></script>
+<script src="assets/js/generator/ui/generator-save-sinks.js" defer></script>
+<script src="assets/js/generator/ui/generator-controller.js" defer></script>
+<script src="assets/js/validator/domain/format-catalog.js" defer></script>
+<script src="assets/js/validator/domain/byte-utils.js" defer></script>
+<script src="assets/js/validator/domain/file-format-validation-engine.js" defer></script>
+<script src="assets/js/validator/application/validate-file-use-case.js" defer></script>
+<script src="assets/js/validator/adapters/browser-file-reader-adapter.js" defer></script>
+<script src="assets/js/validator/ui/validator-i18n.js" defer></script>
+<script src="assets/js/validator/ui/validator-view.js" defer></script>
+<script src="assets/js/validator/ui/validator-result-renderer.js" defer></script>
+<script src="assets/js/validator/ui/validator-drag-drop.js" defer></script>
+<script src="assets/js/validator/ui/validator-controller.js" defer></script>
+<script src="assets/js/shared/app-shell.js" defer></script>
+<script src="assets/js/generator/ui/generator-page.js" defer></script>
+<script src="assets/js/validator/ui/validator-page.js" defer></script>
+</body>
+</html>
